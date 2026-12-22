@@ -47,63 +47,85 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4 rounded-3xl border border-line bg-chip p-6 shadow-[0_10px_40px_rgba(0,0,0,0.2)] sm:p-8">
+    <form onSubmit={onSubmit} className="relative z-10 grid gap-4 rounded-[2rem] border border-line bg-chip/30 p-6 backdrop-blur-xl shadow-2xl sm:p-8">
       <div className="grid gap-4 sm:grid-cols-2">
-        <Field label="Nom" name="name" value={values.name} onChange={update} required />
-        <Field label="E-mail" name="email" type="email" value={values.email} onChange={update} required />
-        <Field label="Société" name="company" value={values.company} onChange={update} />
-        <label className="block text-sm font-semibold text-white">
-          Besoin
-          <select
-            name="need"
-            value={values.need}
-            onChange={update}
-            className="mt-1.5 h-12 w-full rounded-xl border border-line bg-background px-3 text-sm font-medium text-white outline-none focus:border-streex"
-          >
-            <option className="bg-background">Communication</option>
-            <option className="bg-background">Marketing</option>
-            <option className="bg-background">Intelligence artificielle</option>
-            <option className="bg-background">Les trois</option>
-          </select>
+        <Field label="Nom complet" name="name" value={values.name} onChange={update} required placeholder="Jean Dupont" />
+        <Field label="Adresse e-mail" name="email" type="email" value={values.email} onChange={update} required placeholder="jean@entreprise.com" />
+        <Field label="Société" name="company" value={values.company} onChange={update} placeholder="Nom de votre structure" />
+        
+        <label className="group block text-sm font-bold tracking-tight text-white/90">
+          Besoin principal
+          <div className="relative mt-1.5">
+            <select
+              name="need"
+              value={values.need}
+              onChange={update}
+              className="h-11 w-full appearance-none rounded-xl border border-line bg-background/50 px-4 text-sm font-medium text-white outline-none transition-all focus:border-streex focus:ring-1 focus:ring-streex/20"
+            >
+              <option className="bg-background">Communication</option>
+              <option className="bg-background">Marketing Digital</option>
+              <option className="bg-background">Intelligence artificielle</option>
+              <option className="bg-background">Accompagnement Global</option>
+            </select>
+            <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted">
+              <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
         </label>
       </div>
-      <label className="block text-sm font-semibold text-white">
+
+      <label className="group block text-sm font-bold tracking-tight text-white/90">
         Budget indicatif
-        <select
-          name="budget"
-          value={values.budget}
-          onChange={update}
-          className="mt-1.5 h-12 w-full rounded-xl border border-line bg-background px-3 text-sm font-medium text-white outline-none focus:border-streex"
-        >
-          <option className="bg-background">À définir</option>
-          <option className="bg-background">Moins de 8 000 €</option>
-          <option className="bg-background">8 000 à 25 000 €</option>
-          <option className="bg-background">Plus de 25 000 €</option>
-          <option className="bg-background">Accompagnement mensuel</option>
-        </select>
+        <div className="relative mt-1.5">
+          <select
+            name="budget"
+            value={values.budget}
+            onChange={update}
+            className="h-11 w-full appearance-none rounded-xl border border-line bg-background/50 px-4 text-sm font-medium text-white outline-none transition-all focus:border-streex focus:ring-1 focus:ring-streex/20"
+          >
+            <option className="bg-background">À définir ensemble</option>
+            <option className="bg-background">Moins de 10k €</option>
+            <option className="bg-background">10k à 30k €</option>
+            <option className="bg-background">Plus de 30k €</option>
+            <option className="bg-background">Mensuel / Long terme</option>
+          </select>
+          <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted">
+            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+        </div>
       </label>
-      <label className="block text-sm font-semibold text-white">
-        Projet
+
+      <label className="block text-sm font-bold tracking-tight text-white/90">
+        Votre projet
         <textarea
           name="message"
           required
           value={values.message}
           onChange={update}
-          rows={5}
-          placeholder="Où en êtes-vous, et qu’est-ce qui doit changer ?"
-          className="mt-1.5 w-full rounded-xl border border-line bg-background px-3 py-3 text-sm font-medium text-white outline-none focus:border-streex placeholder:text-muted"
+          rows={3}
+          placeholder="Quels sont vos objectifs ?"
+          className="mt-1.5 w-full resize-none rounded-xl border border-line bg-background/50 px-4 py-3 text-sm font-medium text-white outline-none transition-all focus:border-streex focus:ring-1 focus:ring-streex/20 placeholder:text-muted/50"
         />
       </label>
-      <button type="submit" className="h-12 rounded-full bg-streex text-sm font-bold text-white hover:bg-streex-dark">
-        Envoyer la demande
+
+      <button 
+        type="submit" 
+        className="group relative h-12 overflow-hidden rounded-xl bg-streex text-sm font-bold text-white transition-all hover:bg-streex-dark active:scale-[0.98]"
+      >
+        <span className="relative z-10">Envoyer la demande</span>
+        <div className="absolute inset-0 z-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-500 group-hover:translate-x-[100%]"></div>
       </button>
     </form>
   );
 }
 
-function Field({ label, name, value, onChange, type = "text", required = false }) {
+function Field({ label, name, value, onChange, type = "text", required = false, placeholder = "" }) {
   return (
-    <label className="block text-sm font-semibold text-white">
+    <label className="block text-sm font-bold tracking-tight text-white/90">
       {label}
       <input
         name={name}
@@ -111,7 +133,8 @@ function Field({ label, name, value, onChange, type = "text", required = false }
         required={required}
         value={value}
         onChange={onChange}
-        className="mt-1.5 h-12 w-full rounded-xl border border-line bg-background px-3 text-sm font-medium text-white outline-none focus:border-streex"
+        placeholder={placeholder}
+        className="mt-1.5 h-11 w-full rounded-xl border border-line bg-background/50 px-4 text-sm font-medium text-white outline-none transition-all focus:border-streex focus:ring-1 focus:ring-streex/20 placeholder:text-muted/50"
       />
     </label>
   );

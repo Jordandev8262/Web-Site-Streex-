@@ -8,30 +8,69 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div>
+    <div className="min-h-screen bg-background">
       <PageHeader
         kicker="Contact"
         title="Dites-nous ce qui doit changer"
-        text="Un message suffit pour ouvrir le cadrage. Réponse sous deux jours ouvrés une fois le formulaire branché à votre boîte."
+        text="Un message suffit pour ouvrir le cadrage. Réponse sous deux jours ouvrés."
       />
-      <section className="mx-auto grid max-w-[1440px] gap-8 px-4 py-12 lg:grid-cols-[0.8fr_1.2fr] lg:px-6">
-        <aside className="space-y-6">
-          <div>
-            <p className="text-sm font-bold">E-mail</p>
-            <p className="mt-1 text-muted">bonjour@streex.agency</p>
+      
+      <section className="mx-auto max-w-[1440px] px-4 py-16 lg:px-12">
+        <div className="grid gap-16 lg:grid-cols-[1fr_1.4fr]">
+          {/* Infos de contact */}
+          <aside className="space-y-12">
+            <div className="space-y-8">
+              <div className="group flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-chip transition-colors group-hover:border-streex/50">
+                  <svg className="h-6 w-6 text-streex" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-wider text-muted">E-mail</p>
+                  <p className="mt-1 text-xl font-medium text-white transition-colors hover:text-streex cursor-pointer">bonjour@streex.agency</p>
+                </div>
+              </div>
+
+              <div className="group flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-line bg-chip transition-colors group-hover:border-streex/50">
+                  <svg className="h-6 w-6 text-streex" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <p className="text-sm font-bold uppercase tracking-wider text-muted">Studio</p>
+                  <p className="mt-1 text-lg leading-relaxed text-white">
+                    Paris, sur rendez-vous.<br/>
+                    <span className="text-muted">Séances hybrides (présentiel / distance).</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-3xl border border-line bg-chip/50 p-8 backdrop-blur-sm">
+              <h3 className="text-lg font-bold text-white">Pour préparer l’échange</h3>
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Le site actuel, un exemple de campagne, et ce que vous ne voulez plus refaire. 
+                <br /><br />
+                <span className="font-semibold text-white">Inutile d’avoir un brief parfait.</span> On le construit ensemble lors du premier audit.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-6">
+              <a href="#" className="text-muted transition-colors hover:text-white">LinkedIn</a>
+              <a href="#" className="text-muted transition-colors hover:text-white">Instagram</a>
+              <a href="#" className="text-muted transition-colors hover:text-white">Behance</a>
+            </div>
+          </aside>
+
+          {/* Formulaire */}
+          <div className="relative">
+            <div className="absolute -inset-1 rounded-[2rem] bg-gradient-to-br from-streex/20 to-transparent blur-2xl opacity-20"></div>
+            <ContactForm />
           </div>
-          <div>
-            <p className="text-sm font-bold">Studio</p>
-            <p className="mt-1 text-muted">Paris, sur rendez-vous. Le reste des séances se fait à distance.</p>
-          </div>
-          <div>
-            <p className="text-sm font-bold">Pour préparer l’échange</p>
-            <p className="mt-1 text-sm leading-6 text-muted">
-              Le site actuel, un exemple de campagne, et ce que vous ne voulez plus refaire. Inutile d’avoir un brief parfait.
-            </p>
-          </div>
-        </aside>
-        <ContactForm />
+        </div>
       </section>
     </div>
   );
