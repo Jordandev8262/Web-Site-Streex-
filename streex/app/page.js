@@ -72,7 +72,7 @@ export default function HomePage() {
           <p className="inline-block rounded-full bg-streex/20 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white border border-streex/30 backdrop-blur-sm">
             Agence Streex
           </p>
-          <h1 className="mx-auto mt-6 max-w-[16ch] text-4xl font-bold tracking-tight text-white md:text-7xl leading-[1.1]">
+          <h1 className="mx-auto mt-6 max-w-[16ch] text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-7xl leading-[1.1]">
             La plateforme créative de votre marque
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-white/70 md:text-xl font-medium">
@@ -123,7 +123,7 @@ export default function HomePage() {
           ))}
         </div>
 
-        <div className="mt-12 flex items-end justify-between gap-4">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-3xl font-bold tracking-tight text-white">Tendances</h2>
             <p className="mt-2 text-base text-muted">Ce que les équipes nous demandent en ce moment.</p>
@@ -210,7 +210,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-[1440px] px-4 py-24 lg:px-8">
-        <div className="flex items-end justify-between gap-4">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <h2 className="text-4xl font-bold tracking-tight text-white">Choisissez un levier</h2>
             <p className="mt-3 text-lg text-muted">Huit portes d’entrée. Le reste du dispositif se branche ensuite.</p>
@@ -263,9 +263,9 @@ export default function HomePage() {
           {plans.map((plan) => (
             <article
               key={plan.name}
-              className={`flex flex-col rounded-[2.5rem] border p-10 transition-all ${
+              className={`flex flex-col rounded-[2.5rem] border p-6 transition-all sm:p-8 lg:p-10 ${
                 plan.featured 
-                ? "border-streex bg-streex/[0.03] shadow-[0_32px_64px_-16px_rgba(248,2,4,0.15)] ring-1 ring-streex/20 scale-[1.02]" 
+                  ? "border-streex bg-streex/[0.03] shadow-[0_32px_64px_-16px_rgba(248,2,4,0.15)] ring-1 ring-streex/20 lg:scale-[1.02]"
                 : "border-line bg-chip hover:border-streex/30"
               }`}
             >
@@ -316,7 +316,7 @@ export default function HomePage() {
 
       <section className="mx-auto max-w-4xl px-4 py-24">
         <h2 className="text-center text-4xl font-bold tracking-tight text-white">Questions fréquentes</h2>
-        <p className="mt-4 text-center text-lg text-muted">Tout ce qu'il faut savoir avant de démarrer.</p>
+        <p className="mt-4 text-center text-lg text-muted">Tout ce qu&apos;il faut savoir avant de démarrer.</p>
         <div className="mt-12">
           <FaqList />
         </div>

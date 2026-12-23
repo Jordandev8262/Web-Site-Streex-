@@ -27,7 +27,7 @@ export default async function WorkPage({ params }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/10" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-4 pb-8 lg:px-6">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#b7f0d8]">{work.category}</p>
-          <h1 className="mt-2 max-w-3xl text-4xl font-semibold tracking-tight text-white">{work.title}</h1>
+          <h1 className="mt-2 max-w-3xl break-words text-3xl font-semibold tracking-tight text-white sm:text-4xl">{work.title}</h1>
           <p className="mt-2 text-white/80">{work.client}</p>
         </div>
       </div>

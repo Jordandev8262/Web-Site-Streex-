@@ -31,7 +31,7 @@ export default function VideoCarousel() {
     <section className="bg-background py-20">
       <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
         <div className="mb-12">
-          <h2 className="text-3xl font-bold tracking-tight text-white md:text-4xl">
+          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl md:text-4xl">
             Nos dernières productions
           </h2>
           <p className="mt-4 text-lg text-muted">
@@ -44,12 +44,12 @@ export default function VideoCarousel() {
           <div
             ref={scrollRef}
             onScroll={handleScroll}
-            className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto gap-4 pb-8"
+            className="no-scrollbar flex min-w-0 snap-x snap-mandatory gap-4 overflow-x-auto pb-8"
           >
             {videos.map((video, index) => (
               <div
                 key={video.id}
-                className="relative min-w-full snap-center md:min-w-[85%] lg:min-w-[70%] aspect-[16/9] overflow-hidden rounded-[2.5rem] bg-chip border border-line"
+                className="relative min-w-full snap-center aspect-[16/9] overflow-hidden rounded-[2.5rem] border border-line bg-chip md:min-w-[85%] lg:min-w-[70%]"
               >
                 <Image
                   src={video.image}
@@ -59,12 +59,12 @@ export default function VideoCarousel() {
                 />
                 
                 {/* Overlay with Content */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 md:p-12 flex flex-col justify-end">
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/20 to-transparent p-5 sm:p-8 md:p-12">
                   <div className="max-w-2xl">
                     <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/60 mb-3">
                       {video.kicker}
                     </p>
-                    <h3 className="text-3xl md:text-5xl font-bold text-white mb-4">
+                    <h3 className="mb-4 text-2xl font-bold text-white sm:text-3xl md:text-5xl">
                       {video.title}
                     </h3>
                     <p className="text-base md:text-lg text-white/80 mb-8 line-clamp-3 md:line-clamp-none">

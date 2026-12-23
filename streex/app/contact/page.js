@@ -16,7 +16,7 @@ export default function ContactPage() {
       />
       
       <section className="mx-auto max-w-[1440px] px-4 py-16 lg:px-12">
-        <div className="grid gap-16 lg:grid-cols-[1fr_1.4fr]">
+        <div className="grid min-w-0 gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           {/* Infos de contact */}
           <aside className="space-y-12">
             <div className="space-y-8">
@@ -26,9 +26,9 @@ export default function ContactPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-bold uppercase tracking-wider text-muted">E-mail</p>
-                  <p className="mt-1 text-xl font-medium text-white transition-colors hover:text-streex cursor-pointer">bonjour@streex.agency</p>
+                  <p className="mt-1 break-words text-lg font-medium text-white transition-colors hover:text-streex sm:text-xl">bonjour@streex.agency</p>
                 </div>
               </div>
 
@@ -39,7 +39,7 @@ export default function ContactPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                   </svg>
                 </div>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-bold uppercase tracking-wider text-muted">Studio</p>
                   <p className="mt-1 text-lg leading-relaxed text-white">
                     Paris, sur rendez-vous.<br/>

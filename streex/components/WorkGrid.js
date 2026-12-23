@@ -15,13 +15,15 @@ export default function WorkGrid({ items }) {
   }
 
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div className="grid min-w-0 grid-cols-1 gap-3 min-[420px]:grid-cols-2 sm:gap-4 lg:grid-cols-4">
       {items.map((item, index) => (
         <Link
           key={item.slug}
           href={`/realisations/${item.slug}`}
-          className={`group relative overflow-hidden rounded-2xl bg-chip ${
-            index % 7 === 0 ? "row-span-2 min-h-[320px] lg:min-h-[460px]" : "min-h-[180px] lg:min-h-[230px]"
+          className={`group relative min-w-0 overflow-hidden rounded-2xl bg-chip ${
+            index % 7 === 0
+              ? "min-h-[260px] min-[420px]:row-span-2 min-[420px]:min-h-[320px] lg:min-h-[460px]"
+              : "min-h-[220px] lg:min-h-[230px]"
           }`}
         >
           <Image
