@@ -12,7 +12,26 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const service = getService(slug);
   if (!service) return { title: "Expertise" };
-  return { title: service.kicker, description: service.text };
+  const path = `/services/${service.slug}`;
+  return {
+    title: service.kicker,
+    description: service.text,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      title: `${service.kicker} · Streex`,
+      description: service.text,
+      url: path,
+      images: [
+        {
+          url: service.image,
+          width: 1600,
+          height: 900,
+          alt: service.kicker,
+        },
+      ],
+    },
+  };
 }
 
 export default async function ServicePage({ params }) {

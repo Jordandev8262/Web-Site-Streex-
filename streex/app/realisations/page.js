@@ -1,10 +1,16 @@
 import PageHeader from "@/components/PageHeader";
 import WorkGrid from "@/components/WorkGrid";
 import { works } from "@/lib/data";
+import { pageOpenGraph } from "@/lib/seo";
+
+const description =
+  "Études de cas Streex en communication, marketing et intelligence artificielle : contexte, méthode et résultats.";
 
 export const metadata = {
   title: "Réalisations",
-  description: "Études de cas Streex en communication, marketing et intelligence artificielle.",
+  description,
+  alternates: { canonical: "/realisations" },
+  openGraph: pageOpenGraph({ title: "Réalisations · Streex", description, path: "/realisations" }),
 };
 
 export default function WorksPage() {

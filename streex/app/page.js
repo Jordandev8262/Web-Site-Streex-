@@ -4,10 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import FaqList from "@/components/FaqList";
+import JsonLd from "@/components/JsonLd";
 import SearchBar from "@/components/SearchBar";
 import WorkGrid from "@/components/WorkGrid";
 import VideoCarousel from "@/components/VideoCarousel";
-import { categories, clients, plans, popular, quotes, services, steps, tools, trends, works } from "@/lib/data";
+import { categories, clients, faqs, plans, popular, quotes, services, steps, tools, trends, works } from "@/lib/data";
 
 const backgroundImages = [
   "https://images.unsplash.com/photo-1497215728101-856f4ea42174?q=80&w=2070&auto=format&fit=crop",
@@ -28,6 +29,16 @@ const chips = [
   "Lancements",
 ];
 
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
 export default function HomePage() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -40,6 +51,7 @@ export default function HomePage() {
 
   return (
     <div>
+      <JsonLd data={faqSchema} />
       <section className="relative overflow-hidden bg-[#0a0a0a]">
         {/* Background Image Slider with Red/Black Gradient Overlay */}
         <div className="absolute inset-0 z-0">
@@ -153,7 +165,7 @@ export default function HomePage() {
 
       <section className="border-y border-line bg-background py-12">
         <div className="mx-auto max-w-[1440px] px-4 lg:px-8">
-          <p className="text-center text-xs font-bold uppercase tracking-widest text-muted/60">Des marques qui avancent avec Streex</p>
+          <p className="text-center text-xs font-bold uppercase tracking-widest text-muted/60">Nos collaborateurs</p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
             {clients.map((client) => (
               <span key={client} className="text-xl font-black tracking-tighter text-white/20 grayscale hover:grayscale-0 transition-all cursor-default">

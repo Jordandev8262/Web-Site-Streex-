@@ -2,10 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { team } from "@/lib/data";
+import { pageOpenGraph } from "@/lib/seo";
+
+const description =
+  "Streex, agence de communication digitale, marketing et intelligence artificielle basée à Paris. Une équipe pour la marque, la demande et les systèmes.";
 
 export const metadata = {
   title: "Agence",
-  description: "Streex, agence de communication digitale, marketing et intelligence artificielle.",
+  description,
+  alternates: { canonical: "/agence" },
+  openGraph: pageOpenGraph({ title: "Agence · Streex", description, path: "/agence" }),
 };
 
 const principles = [

@@ -1,9 +1,15 @@
 import ContactForm from "@/components/ContactForm";
 import PageHeader from "@/components/PageHeader";
+import { pageOpenGraph } from "@/lib/seo";
+
+const description =
+  "Écrire à Streex pour un projet de communication, marketing ou intelligence artificielle. Réponse sous deux jours ouvrés.";
 
 export const metadata = {
   title: "Contact",
-  description: "Écrire à Streex pour un projet de communication, marketing ou intelligence artificielle.",
+  description,
+  alternates: { canonical: "/contact" },
+  openGraph: pageOpenGraph({ title: "Contact · Streex", description, path: "/contact" }),
 };
 
 export default function ContactPage() {

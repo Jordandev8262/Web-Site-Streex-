@@ -2,7 +2,9 @@ import PageHeader from "@/components/PageHeader";
 
 export const metadata = {
   title: "Mentions légales",
-  description: "Mentions légales du site de démonstration Streex.",
+  description: "Mentions légales du site Streex.",
+  alternates: { canonical: "/mentions-legales" },
+  robots: { index: false, follow: true },
 };
 
 export default function LegalPage() {

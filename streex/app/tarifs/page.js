@@ -1,10 +1,16 @@
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { plans } from "@/lib/data";
+import { pageOpenGraph } from "@/lib/seo";
+
+const description =
+  "Trois façons de travailler avec Streex : lancement, croissance, système. Un périmètre clair avant le premier fichier.";
 
 export const metadata = {
   title: "Tarifs",
-  description: "Trois façons de travailler avec Streex : lancement, croissance, système.",
+  description,
+  alternates: { canonical: "/tarifs" },
+  openGraph: pageOpenGraph({ title: "Tarifs · Streex", description, path: "/tarifs" }),
 };
 
 export default function PricingPage() {

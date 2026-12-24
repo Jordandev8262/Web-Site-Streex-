@@ -2,10 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { services } from "@/lib/data";
+import { pageOpenGraph } from "@/lib/seo";
+
+const description =
+  "Communication digitale, marketing et intelligence artificielle : les trois expertises menées par une seule équipe Streex.";
 
 export const metadata = {
   title: "Expertises",
-  description: "Communication digitale, marketing et intelligence artificielle chez Streex.",
+  description,
+  alternates: { canonical: "/services" },
+  openGraph: pageOpenGraph({ title: "Expertises · Streex", description, path: "/services" }),
 };
 
 export default function ServicesPage() {

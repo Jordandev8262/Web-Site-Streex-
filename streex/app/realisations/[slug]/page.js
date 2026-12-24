@@ -11,7 +11,26 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const work = getWork(slug);
   if (!work) return { title: "Réalisation" };
-  return { title: work.title, description: work.excerpt };
+  const path = `/realisations/${work.slug}`;
+  return {
+    title: work.title,
+    description: work.excerpt,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      title: `${work.title} · Streex`,
+      description: work.excerpt,
+      url: path,
+      images: [
+        {
+          url: work.image,
+          width: 1200,
+          height: 630,
+          alt: work.title,
+        },
+      ],
+    },
+  };
 }
 
 export default async function WorkPage({ params }) {
