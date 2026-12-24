@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { nav } from "@/lib/data";
 import SearchBar from "@/components/SearchBar";
@@ -13,11 +14,15 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-line bg-background/95 backdrop-blur">
       <div className="mx-auto flex h-[68px] max-w-[1440px] items-center px-4 lg:px-6">
         <div className="flex flex-1 items-center">
-          <Link href="/" className="flex shrink-0 items-center gap-2" onClick={() => setOpen(false)}>
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-streex text-sm font-bold text-white">
-              S
-            </span>
-            <span className="text-[1.35rem] font-extrabold tracking-tight text-white">streex</span>
+          <Link href="/" className="flex shrink-0 items-center" onClick={() => setOpen(false)}>
+            <Image
+              src="/Logo.png"
+              alt="Streex"
+              width={148}
+              height={40}
+              priority
+              className="h-9 w-auto"
+            />
           </Link>
         </div>
 
