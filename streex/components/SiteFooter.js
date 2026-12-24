@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const socials = [
   {
@@ -75,9 +76,14 @@ export default function SiteFooter() {
     <footer className="mt-auto border-t border-line bg-[#0f1419] text-white">
       <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-6 lg:px-6">
         <div className="lg:col-span-2">
-          <Link href="/" className="flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-streex text-sm font-bold">S</span>
-            <span className="text-xl font-extrabold tracking-tight">streex</span>
+          <Link href="/" className="flex items-center">
+            <Image
+              src="/images/Logo.png"
+              alt="Streex"
+              width={132}
+              height={36}
+              className="h-8 w-auto"
+            />
           </Link>
           <p className="mt-4 max-w-xs text-sm leading-6 text-white/70">
             Agence de communication digitale, marketing et intelligence artificielle. Une équipe pour la marque, la demande et les systèmes.
