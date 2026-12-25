@@ -86,7 +86,7 @@ export default function HomePage() {
               href={category.href}
               className="group relative h-44 w-52 shrink-0 overflow-hidden rounded-3xl sm:h-52 sm:w-64"
             >
-              <Image src={category.image} alt="" fill sizes="256px" className="object-cover transition duration-700 group-hover:scale-110" />
+              <Image src={category.image} alt="" fill quality={90} sizes="(max-width: 640px) 208px, 256px" className="object-cover transition duration-700 group-hover:scale-110" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent transition-opacity group-hover:opacity-90" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white">
                 <p className="text-lg font-bold tracking-tight">{category.title}</p>
@@ -146,7 +146,7 @@ export default function HomePage() {
           {services.map((service) => (
             <Link key={service.slug} href={`/services/${service.slug}`} className="group relative overflow-hidden rounded-[2.5rem] border border-line bg-chip transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-streex/10">
               <div className="relative h-64">
-                <Image src={service.image} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                <Image src={service.image} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-110" />
               </div>
               <div className="p-8">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-streex">{service.kicker}</p>
@@ -214,7 +214,7 @@ export default function HomePage() {
             {works.slice(0, 3).map((item) => (
               <Link key={item.slug} href={`/realisations/${item.slug}`} className="group overflow-hidden rounded-[2.5rem] bg-background transition-all hover:shadow-2xl hover:shadow-streex/10">
                 <div className="relative h-64">
-                  <Image src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-110" />
+                  <Image src={item.image} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-110" />
                 </div>
                 <div className="p-8">
                   <p className="text-xs font-bold uppercase tracking-[0.2em] text-streex">{item.category}</p>

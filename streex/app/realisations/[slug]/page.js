@@ -42,7 +42,7 @@ export default async function WorkPage({ params }) {
   return (
     <article>
       <div className="relative h-[46vh] min-h-[320px] bg-[#101418]">
-        <Image src={work.image} alt="" fill priority className="object-cover opacity-80" sizes="100vw" />
+        <Image src={work.image} alt="" fill priority quality={90} className="object-cover opacity-80" sizes="100vw" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-black/10" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-4 pb-8 lg:px-6">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#b7f0d8]">{work.category}</p>
@@ -94,7 +94,7 @@ export default async function WorkPage({ params }) {
           {others.map((item) => (
             <Link key={item.slug} href={`/realisations/${item.slug}`} className="overflow-hidden rounded-2xl border border-line">
               <div className="relative h-40">
-                <Image src={item.image} alt="" fill sizes="33vw" className="object-cover" />
+                <Image src={item.image} alt="" fill quality={90} sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
               </div>
               <p className="p-4 text-sm font-semibold">{item.title}</p>
             </Link>

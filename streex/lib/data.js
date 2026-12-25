@@ -92,7 +92,7 @@ export const works = [
     type: "communication",
     tags: ["identité", "branding", "direction artistique"],
     image:
-      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80",
     excerpt:
       "Une maison de céramique passe d'une image artisanale floue à un système de marque reconnu en boutique et en ligne.",
     challenge:
@@ -114,7 +114,7 @@ export const works = [
     type: "marketing",
     tags: ["campagne", "acquisition", "paid"],
     image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
     excerpt:
       "Une néobanque professionnelle voulait des leads qualifiés sans diluer son positionnement premium.",
     challenge:
@@ -136,7 +136,7 @@ export const works = [
     type: "ia",
     tags: ["agent ia", "service client", "workflows"],
     image:
-      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1600&q=80",
     excerpt:
       "Un opérateur de mobilité urbaine délègue les questions répétitives à un agent, sans perdre le ton de la marque.",
     challenge:
@@ -158,7 +158,7 @@ export const works = [
     type: "communication",
     tags: ["social", "contenu", "campagne"],
     image:
-      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1600&q=80",
     excerpt:
       "Une marque food réinvente son calendrier éditorial pour sortir du flux générique.",
     challenge: "Publier souvent ne créait plus d'attention. Les visuels se ressemblaient d'une semaine à l'autre.",
@@ -179,7 +179,7 @@ export const works = [
     type: "communication",
     tags: ["refonte de site", "landing page"],
     image:
-      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Un studio d'architecture d'intérieur remplace une vitrine figée par un site qui prend des rendez-vous.",
     challenge: "Le portfolio était beau et muet. Les prospects écrivaient sur Instagram, puis disparaissaient.",
     approach: "Architecture de contenu, cas clients filtrables, et parcours de brief en quatre questions.",
@@ -198,7 +198,7 @@ export const works = [
     type: "marketing",
     tags: ["seo", "contenu", "stratégie"],
     image:
-      "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Une clinique privée structure son expertise en un média utile, relu par les praticiens.",
     challenge: "Des articles existaient, sans sujet prioritaire ni relecture médicale fiable.",
     approach: "Carte de sujets, gabarits, circuit de validation, et production assistée relue par un expert métier.",
@@ -217,7 +217,7 @@ export const works = [
     type: "marketing",
     tags: ["campagne", "publicité", "branding"],
     image:
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Une marque beauté lance une collection avec une campagne pensée pour le magasin et le feed.",
     challenge: "Le shooting et les ads vivaient dans deux mondes. Rien n'était réutilisable.",
     approach: "Direction de campagne unique, déclinaisons paid, retail et social depuis les mêmes visuels.",
@@ -236,7 +236,7 @@ export const works = [
     type: "ia",
     tags: ["workflows", "crm", "agent ia"],
     image:
-      "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Un fabricant B2B arrête de ressaisir les demandes entre la boîte mail et le CRM.",
     challenge: "Chaque devis commençait par copier-coller. Les relances dépendaient de la mémoire de chacun.",
     approach: "Flux qui classe les e-mails, préremplit le CRM, propose une relance, et laisse l'humain valider.",
@@ -255,7 +255,7 @@ export const works = [
     type: "communication",
     tags: ["personal branding", "linkedin", "contenu"],
     image:
-      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Le dirigeant d'un groupe média prend la parole sans devenir un compte générique.",
     challenge: "Les posts étaient délégués et sonnaient faux. L'audience ne reconnaissait pas la personne.",
     approach: "Ligne de voix, banque d'angles, et rituel d'enregistrement de 45 minutes par semaine.",
@@ -274,7 +274,7 @@ export const works = [
     type: "ia",
     tags: ["reporting ia", "pilotage", "marketing"],
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Un réseau de boutiques lit enfin ses campagnes sans attendre la fin du mois.",
     challenge: "Cinq outils, cinq vérités. La réunion marketing commençait par réconcilier des chiffres.",
     approach: "Tableau unique, alertes sur les écarts, et résumé rédigé chaque lundi pour l'équipe.",
@@ -293,7 +293,7 @@ export const works = [
     type: "marketing",
     tags: ["lancement de produit", "campagne", "newsletter"],
     image:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Une maison d'hôtes ouvre une aile nouvelle avec une campagne locale précise.",
     challenge: "Le budget média était court. Il fallait remplir des dates, pas faire du bruit partout.",
     approach: "Offre d'ouverture, séquence e-mail, ads géolocalisées et partenariats de quartier.",
@@ -312,7 +312,7 @@ export const works = [
     type: "ia",
     tags: ["production", "agent ia", "direction artistique"],
     image:
-      "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=1600&q=80",
     excerpt: "Une équipe créative interne produit plus de variantes sans abaisser la barre visuelle.",
     challenge: "Les allers-retours avec les outils d'IA cassaient la charte. Chaque personne avait sa méthode.",
     approach: "Kit de prompts, modèles validés par la DA, et revue humaine obligatoire avant diffusion.",

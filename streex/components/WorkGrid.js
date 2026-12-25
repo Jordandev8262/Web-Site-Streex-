@@ -30,7 +30,8 @@ export default function WorkGrid({ items }) {
             src={item.image}
             alt={item.title}
             fill
-            sizes="(max-width: 1024px) 50vw, 25vw"
+            quality={90}
+            sizes="(max-width: 419px) 100vw, (max-width: 1024px) 50vw, 25vw"
             className="object-cover transition duration-500 group-hover:scale-[1.04]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent opacity-80" />

@@ -26,7 +26,7 @@ export default function ServicesPage() {
         {services.map((service, index) => (
           <article key={service.slug} className="grid overflow-hidden rounded-3xl border border-line lg:grid-cols-2">
             <div className={`relative min-h-64 ${index % 2 ? "lg:order-2" : ""}`}>
-              <Image src={service.image} alt="" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+              <Image src={service.image} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
             </div>
             <div className="p-6 md:p-10">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-streex">{service.kicker}</p>

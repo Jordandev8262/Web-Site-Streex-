@@ -74,10 +74,13 @@ export default function AgencyPage() {
               <article key={person.name} className="overflow-hidden rounded-3xl bg-background border border-line">
                 <div className="relative h-64">
                   {teamImageExists(person.image) ? (
-                    <Image src={person.image} alt={person.name} fill sizes="25vw" className="object-cover" />
+                    <Image src={person.image} alt={person.name} fill quality={90} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
                   ) : (
-                    <div className="flex h-full items-center justify-center bg-chip text-5xl font-extrabold tracking-tight text-white/15">
-                      {initials(person.name)}
+                    <div className="flex h-full flex-col items-center justify-center gap-3 bg-gradient-to-b from-chip to-[#0b0f13]">
+                      <span className="flex h-16 w-16 items-center justify-center rounded-full border border-line bg-background/60 text-xl font-extrabold tracking-tight text-white/80">
+                        {initials(person.name)}
+                      </span>
+                      <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Photo à venir</span>
                     </div>
                   )}
                 </div>

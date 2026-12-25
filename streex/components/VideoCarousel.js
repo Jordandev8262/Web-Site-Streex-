@@ -55,6 +55,7 @@ export default function VideoCarousel() {
                   src={video.image}
                   alt={video.title}
                   fill
+                  quality={90}
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 85vw, 70vw"
                   className="object-cover transition duration-700 group-hover:scale-105"
                 />

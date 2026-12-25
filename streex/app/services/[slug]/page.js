@@ -43,7 +43,7 @@ export default async function ServicePage({ params }) {
   return (
     <div>
       <section className="relative min-h-[360px] overflow-hidden bg-[#101418]">
-        <Image src={service.image} alt="" fill priority className="object-cover opacity-50" sizes="100vw" />
+        <Image src={service.image} alt="" fill priority quality={90} className="object-cover opacity-50" sizes="100vw" />
         <div className="relative mx-auto flex min-h-[360px] max-w-[1440px] flex-col justify-end px-4 py-12 lg:px-6">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#b7f0d8]">{service.kicker}</p>
           <h1 className="mt-3 max-w-3xl text-4xl font-semibold tracking-tight text-white md:text-5xl">{service.title}</h1>
