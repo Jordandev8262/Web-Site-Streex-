@@ -36,6 +36,7 @@ main {
 
 html {
   overflow-x: clip;
+  scroll-behavior: smooth;
 }
 
 button,
@@ -64,8 +65,19 @@ textarea {
 
 .marquee-track {
   animation: marquee 42s linear infinite;
+  will-change: transform;
 }
 
 .marquee-track:hover {
   animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
 }

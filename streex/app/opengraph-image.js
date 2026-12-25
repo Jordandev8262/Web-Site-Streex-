@@ -68,7 +68,7 @@ export default function Image() {
           }}
         >
           <div style={{ width: "48px", height: "6px", background: "#f80204" }} />
-          Paris · présentiel et à distance
+          Kinshasa · présentiel et à distance
         </div>
       </div>
     ),

@@ -12,7 +12,7 @@ export const siteTagline =
 export const siteDescription =
   "Streex est une agence de communication digitale, marketing et intelligence artificielle. Marque, acquisition et systèmes, menés par la même équipe.";
 
-export const siteEmail = "bonjour@streex.agency";
+export const siteEmail = "contactstreex@gmail.com";
 
 export const siteKeywords = [
   "agence de communication",
@@ -24,7 +24,7 @@ export const siteKeywords = [
   "campagnes publicitaires",
   "SEO",
   "Streex",
-  "Paris",
+  "Kinshasa",
 ];
 
 export const socialLinks = [

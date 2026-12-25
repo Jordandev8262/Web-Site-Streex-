@@ -34,7 +34,7 @@ export default function ContactPage() {
                 </div>
                 <div className="min-w-0">
                   <p className="text-sm font-bold uppercase tracking-wider text-muted">E-mail</p>
-                  <p className="mt-1 break-words text-lg font-medium text-white transition-colors hover:text-streex sm:text-xl">bonjour@streex.agency</p>
+                  <p className="mt-1 break-words text-lg font-medium text-white transition-colors hover:text-streex sm:text-xl">contactstreex@gmail.com</p>
                 </div>
               </div>
 
@@ -48,7 +48,7 @@ export default function ContactPage() {
                 <div className="min-w-0">
                   <p className="text-sm font-bold uppercase tracking-wider text-muted">Studio</p>
                   <p className="mt-1 text-lg leading-relaxed text-white">
-                    Paris, sur rendez-vous.<br/>
+                    Kinshasa, sur rendez-vous.<br/>
                     <span className="text-muted">Séances hybrides (présentiel / distance).</span>
                   </p>
                 </div>
@@ -64,11 +64,6 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-6">
-              <a href="#" className="text-muted transition-colors hover:text-white">LinkedIn</a>
-              <a href="#" className="text-muted transition-colors hover:text-white">Instagram</a>
-              <a href="#" className="text-muted transition-colors hover:text-white">Behance</a>
-            </div>
           </aside>
 
           {/* Formulaire */}

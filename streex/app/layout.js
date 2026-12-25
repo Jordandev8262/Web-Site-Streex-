@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import {
@@ -85,7 +86,7 @@ const structuredData = {
       description: siteDescription,
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Paris",
+        addressLocality: "Kinshasa",
         addressCountry: "FR",
       },
       areaServed: "FR",
@@ -117,6 +118,7 @@ export default function RootLayout({ children }) {
         <JsonLd data={structuredData} />
         <SiteHeader />
         <main className="flex-1">{children}</main>
+        <NewsletterSignup />
         <SiteFooter />
       </body>
     </html>

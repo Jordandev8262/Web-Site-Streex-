@@ -7,7 +7,6 @@ const initial = {
   email: "",
   company: "",
   need: "Communication",
-  budget: "À définir",
   message: "",
 };
 
@@ -75,29 +74,6 @@ export default function ContactForm() {
           </div>
         </label>
       </div>
-
-      <label className="group block text-sm font-bold tracking-tight text-white/90">
-        Budget indicatif
-        <div className="relative mt-1.5">
-          <select
-            name="budget"
-            value={values.budget}
-            onChange={update}
-            className="h-11 w-full appearance-none rounded-xl border border-line bg-background/50 px-4 text-sm font-medium text-white outline-none transition-all focus:border-streex focus:ring-1 focus:ring-streex/20"
-          >
-            <option className="bg-background">À définir ensemble</option>
-            <option className="bg-background">Moins de 10k €</option>
-            <option className="bg-background">10k à 30k €</option>
-            <option className="bg-background">Plus de 30k €</option>
-            <option className="bg-background">Mensuel / Long terme</option>
-          </select>
-          <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted">
-            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-            </svg>
-          </div>
-        </div>
-      </label>
 
       <label className="block text-sm font-bold tracking-tight text-white/90">
         Votre projet

@@ -124,7 +124,7 @@ export default function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-[1440px] flex-col gap-2 px-4 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between lg:px-6">
           <p>© 2026 Streex. Tous droits réservés.</p>
-          <p>Paris · présentiel et à distance</p>
+          <p>Kinshasa · présentiel et à distance</p>
         </div>
       </div>
     </footer>

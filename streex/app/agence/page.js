@@ -23,7 +23,7 @@ function initials(name) {
 }
 
 const description =
-  "Streex, agence de communication digitale, marketing et intelligence artificielle basée à Paris. Une équipe pour la marque, la demande et les systèmes.";
+  "Streex, agence de communication digitale, marketing et intelligence artificielle basée à Kinshasa. Une équipe pour la marque, la demande et les systèmes.";
 
 export const metadata = {
   title: "Agence",
@@ -53,7 +53,7 @@ export default function AgencyPage() {
       <PageHeader
         kicker="L’agence"
         title="Streex dirige la communication, le marketing et l’IA"
-        text="Basée à Paris, l’équipe travaille en présentiel et à distance avec des entreprises qui veulent une image nette et une demande mesurable."
+        text="Basée à Kinshasa, l’équipe travaille en présentiel et à distance avec des entreprises qui veulent une image nette et une demande mesurable."
       />
       <section className="mx-auto grid max-w-[1440px] gap-10 px-4 py-14 lg:grid-cols-3 lg:px-6">
         {principles.map((item) => (

@@ -567,18 +567,18 @@ export const plans = [
 export const quotes = [
   {
     text: "On avait des prestataires partout. Streex a remis la marque, les ads et le site dans la même phrase.",
-    name: "Inès Morel",
-    role: "Directrice générale, Digicreateam",
+    name: "Ben Becker",
+    role: "Co-founder, Digicreateam",
   },
   {
     text: "L'agent ne remplace pas l'équipe. Il enlève les questions qui nous empêchaient de répondre aux autres.",
-    name: "Marc Elbaz",
-    role: "Directeur client, tech-innosoft",
+    name: "Joseph",
+    role: "Directeur, tech-innosoft",
   },
   {
     text: "Le lundi, on sait quoi couper et quoi amplifier. Avant, on attendait le tableau de fin de mois.",
-    name: "Clara Benoit",
-    role: "Responsable marketing, MNOS Accessoire",
+    name: "Divine MATU",
+    role: "CEO, Style By Diva",
   },
 ];
 
