@@ -1,8 +1,26 @@
+import fs from "node:fs";
+import path from "node:path";
 import Image from "next/image";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import { team } from "@/lib/data";
 import { pageOpenGraph } from "@/lib/seo";
+
+const teamImageDir = path.join(process.cwd(), "public", "images", "equipe");
+
+function teamImageExists(imagePath) {
+  const file = imagePath.split("/").pop();
+  return fs.existsSync(path.join(teamImageDir, file));
+}
+
+function initials(name) {
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 const description =
   "Streex, agence de communication digitale, marketing et intelligence artificielle basée à Paris. Une équipe pour la marque, la demande et les systèmes.";
@@ -55,7 +73,13 @@ export default function AgencyPage() {
             {team.map((person) => (
               <article key={person.name} className="overflow-hidden rounded-3xl bg-background border border-line">
                 <div className="relative h-64">
-                  <Image src={person.image} alt="" fill sizes="25vw" className="object-cover" />
+                  {teamImageExists(person.image) ? (
+                    <Image src={person.image} alt={person.name} fill sizes="25vw" className="object-cover" />
+                  ) : (
+                    <div className="flex h-full items-center justify-center bg-chip text-5xl font-extrabold tracking-tight text-white/15">
+                      {initials(person.name)}
+                    </div>
+                  )}
                 </div>
                 <div className="p-4">
                   <h3 className="font-semibold text-white">{person.name}</h3>

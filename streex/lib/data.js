@@ -86,8 +86,8 @@ export const trends = [
 export const works = [
   {
     slug: "atelier-nori",
-    title: "Atelier Nori — système de marque",
-    client: "Atelier Nori",
+    title: "Digicreateam — système de marque",
+    client: "Digicreateam",
     category: "Communication",
     type: "communication",
     tags: ["identité", "branding", "direction artistique"],
@@ -108,8 +108,8 @@ export const works = [
   },
   {
     slug: "lumen-banque",
-    title: "Lumen — campagne d'acquisition",
-    client: "Lumen",
+    title: "Style by Diva — campagne d'acquisition",
+    client: "Style by Diva",
     category: "Marketing",
     type: "marketing",
     tags: ["campagne", "acquisition", "paid"],
@@ -130,8 +130,8 @@ export const works = [
   },
   {
     slug: "volt-mobilite",
-    title: "Volt — agent de relation client",
-    client: "Volt Mobilité",
+    title: "tech-innosoft — agent de relation client",
+    client: "tech-innosoft",
     category: "Intelligence artificielle",
     type: "ia",
     tags: ["agent ia", "service client", "workflows"],
@@ -143,7 +143,7 @@ export const works = [
       "Le support saturait aux heures de pointe. Les réponses variaient selon l'agent humain, et la base de connaissance était éparpillée.",
     approach:
       "Agent conversationnel entraîné sur les procédures réelles, escalade vers un humain, et tableau de bord des motifs de contact.",
-    result: "Les équipes traitent les cas sensibles. Le reste est répondu dans le ton Volt, 24h/24.",
+    result: "Les équipes traitent les cas sensibles. Le reste est répondu dans le ton tech-innosoft, 24h/24.",
     metrics: [
       { value: "70%", label: "de demandes traitées seules" },
       { value: "1", label: "base de connaissance" },
@@ -152,8 +152,8 @@ export const works = [
   },
   {
     slug: "casa-verde",
-    title: "Casa Verde — social & contenu",
-    client: "Casa Verde",
+    title: "Akomlawfirm — social & contenu",
+    client: "Akomlawfirm",
     category: "Communication",
     type: "communication",
     tags: ["social", "contenu", "campagne"],
@@ -192,8 +192,8 @@ export const works = [
   },
   {
     slug: "helix-sante",
-    title: "Helix — contenu SEO",
-    client: "Helix Santé",
+    title: "RK Business — contenu SEO",
+    client: "RK Business",
     category: "Marketing",
     type: "marketing",
     tags: ["seo", "contenu", "stratégie"],
@@ -211,8 +211,8 @@ export const works = [
   },
   {
     slug: "mira-beaute",
-    title: "Mira — studio de campagnes",
-    client: "Mira",
+    title: "NT Design — studio de campagnes",
+    client: "NT Design",
     category: "Marketing",
     type: "marketing",
     tags: ["campagne", "publicité", "branding"],
@@ -230,8 +230,8 @@ export const works = [
   },
   {
     slug: "kora-industrie",
-    title: "Kora — workflows commerciaux",
-    client: "Kora Industrie",
+    title: "Fondation Louis-Watum — workflows commerciaux",
+    client: "Fondation Louis-Watum",
     category: "Intelligence artificielle",
     type: "ia",
     tags: ["workflows", "crm", "agent ia"],
@@ -268,8 +268,8 @@ export const works = [
   },
   {
     slug: "selva-retail",
-    title: "Selva — pilotage marketing",
-    client: "Selva",
+    title: "MNOS Accessoire — pilotage marketing",
+    client: "MNOS Accessoire",
     category: "Intelligence artificielle",
     type: "ia",
     tags: ["reporting ia", "pilotage", "marketing"],
@@ -287,8 +287,8 @@ export const works = [
   },
   {
     slug: "brume-hotel",
-    title: "Brume — lancement",
-    client: "Brume Hôtels",
+    title: "Rose Business — lancement",
+    client: "Rose Business",
     category: "Marketing",
     type: "marketing",
     tags: ["lancement de produit", "campagne", "newsletter"],
@@ -306,8 +306,8 @@ export const works = [
   },
   {
     slug: "alto-studio",
-    title: "Alto — production assistée",
-    client: "Alto Studio",
+    title: "DigiStore — production assistée",
+    client: "DigiStore",
     category: "Intelligence artificielle",
     type: "ia",
     tags: ["production", "agent ia", "direction artistique"],
@@ -568,17 +568,17 @@ export const quotes = [
   {
     text: "On avait des prestataires partout. Streex a remis la marque, les ads et le site dans la même phrase.",
     name: "Inès Morel",
-    role: "Directrice générale, Atelier Nori",
+    role: "Directrice générale, Digicreateam",
   },
   {
     text: "L'agent ne remplace pas l'équipe. Il enlève les questions qui nous empêchaient de répondre aux autres.",
     name: "Marc Elbaz",
-    role: "Directeur client, Volt Mobilité",
+    role: "Directeur client, tech-innosoft",
   },
   {
     text: "Le lundi, on sait quoi couper et quoi amplifier. Avant, on attendait le tableau de fin de mois.",
     name: "Clara Benoit",
-    role: "Responsable marketing, Selva",
+    role: "Responsable marketing, MNOS Accessoire",
   },
 ];
 
@@ -611,42 +611,38 @@ export const faqs = [
 
 export const team = [
   {
-    name: "Léa Marchand",
+    name: "Kevine KIMBEMBI",
     role: "Direction de la communication",
-    image:
-      "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
+    image: "/images/equipe/kevine.jpg",
   },
   {
     name: "Adam Cherif",
     role: "Stratégie marketing",
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
+    image: "/images/equipe/adam-cherif.jpg",
   },
   {
     name: "Nina Costa",
     role: "Direction artistique",
-    image:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
+    image: "/images/equipe/nina-costa.jpg",
   },
   {
     name: "Hugo Pellier",
     role: "Systèmes & IA",
-    image:
-      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
+    image: "/images/equipe/hugo-pellier.jpg",
   },
 ];
 
 export const clients = [
-  "Nori",
-  "Lumen",
-  "Volt",
-  "Casa Verde",
-  "Helix",
-  "Mira",
-  "Kora",
-  "Selva",
-  "Brume",
-  "Alto",
+  "Digicreateam",
+  "Style by Diva",
+  "tech-innosoft",
+  "Akomlawfirm",
+  "RK Business",
+  "NT Design",
+  "Fondation Louis-Watum",
+  "MNOS Accessoire",
+  "Rose Business",
+  "DigiStore",
 ];
 
 export function getWork(slug) {
