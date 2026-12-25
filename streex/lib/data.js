@@ -636,13 +636,6 @@ export const clients = [
   "Digicreateam",
   "Style by Diva",
   "tech-innosoft",
-  "Akomlawfirm",
-  "RK Business",
-  "NT Design",
-  "Fondation Louis-Watum",
-  "MNOS Accessoire",
-  "Rose Business",
-  "DigiStore",
 ];
 
 export function getWork(slug) {

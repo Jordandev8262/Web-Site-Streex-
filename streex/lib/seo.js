@@ -28,7 +28,7 @@ export const siteKeywords = [
 ];
 
 export const socialLinks = [
-  "https://www.facebook.com",
+  "https://www.facebook.com/profile.php?id=61595915665016",
   "https://www.tiktok.com",
   "https://www.x.com",
   "https://www.instagram.com",
