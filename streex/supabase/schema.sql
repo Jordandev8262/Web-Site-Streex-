@@ -1,0 +1,130 @@
+-- ------------------------------------------------------------------
+-- Streex — schéma Supabase pour le tableau de bord /admin
+-- À exécuter dans : Supabase > SQL Editor > New query
+-- ------------------------------------------------------------------
+
+create extension if not exists "pgcrypto";
+
+-- 1. Visites du site ------------------------------------------------
+create table if not exists public.page_views (
+  id bigint generated always as identity primary key,
+  path text not null,
+  referrer text,
+  device text,
+  session_id text,
+  created_at timestamptz not null default now()
+);
+create index if not exists page_views_created_at_idx
+  on public.page_views (created_at desc);
+
+-- 2. Messages (formulaire de contact) -------------------------------
+create table if not exists public.messages (
+  id bigint generated always as identity primary key,
+  name text,
+  email text,
+  company text,
+  need text,
+  message text,
+  status text not null default 'nouveau',
+  created_at timestamptz not null default now()
+);
+create index if not exists messages_created_at_idx
+  on public.messages (created_at desc);
+
+-- 3. Newsletter (abonnés) -------------------------------------------
+create table if not exists public.subscribers (
+  id bigint generated always as identity primary key,
+  email text not null unique,
+  status text not null default 'actif',
+  created_at timestamptz not null default now()
+);
+
+-- 4. Section éditable « Un seul endroit pour faire avancer la marque » 
+create table if not exists public.home_services (
+  id bigint generated always as identity primary key,
+  position int not null default 0,
+  kicker text,
+  title text,
+  text text,
+  image text,
+  href text,
+  updated_at timestamptz not null default now()
+);
+
+-- 5. Entreprises connectées (comptes clients) -----------------------
+create table if not exists public.companies (
+  id bigint generated always as identity primary key,
+  name text not null,
+  contact_name text,
+  email text,
+  industry text,
+  plan text,
+  status text not null default 'actif',
+  created_at timestamptz not null default now()
+);
+
+-- 6. Financement (entrées / sorties) --------------------------------
+create table if not exists public.transactions (
+  id bigint generated always as identity primary key,
+  label text not null,
+  category text,
+  type text not null check (type in ('in', 'out')),
+  amount numeric(14, 2) not null default 0,
+  currency text not null default 'USD',
+  occurred_on date not null default current_date,
+  note text,
+  created_at timestamptz not null default now()
+);
+
+-- Sécurité -----------------------------------------------------------
+-- Mode « clé publique uniquement » : le tableau de bord s'authentifie avec la
+-- clé publishable (rôle anon). On active RLS puis on autorise explicitement le
+-- rôle anon en lecture/écriture sur ces tables.
+-- ⚠️ Moins sûr : toute personne possédant la clé publique peut lire/écrire ces
+-- données. Pour un usage en production, fournissez plutôt
+-- SUPABASE_SERVICE_ROLE_KEY dans .env.local et supprimez les politiques ci-dessous.
+alter table public.page_views     enable row level security;
+alter table public.messages       enable row level security;
+alter table public.subscribers    enable row level security;
+alter table public.home_services  enable row level security;
+alter table public.companies      enable row level security;
+alter table public.transactions   enable row level security;
+
+-- Privilèges de table pour le rôle anon
+grant select, insert, update, delete on
+  public.page_views, public.messages, public.subscribers,
+  public.home_services, public.companies, public.transactions
+  to anon;
+
+-- Politiques autorisant le rôle anon (accès complet, idempotentes)
+drop policy if exists anon_all on public.page_views;
+create policy anon_all on public.page_views    for all to anon using (true) with check (true);
+drop policy if exists anon_all on public.messages;
+create policy anon_all on public.messages      for all to anon using (true) with check (true);
+drop policy if exists anon_all on public.subscribers;
+create policy anon_all on public.subscribers   for all to anon using (true) with check (true);
+drop policy if exists anon_all on public.home_services;
+create policy anon_all on public.home_services for all to anon using (true) with check (true);
+drop policy if exists anon_all on public.companies;
+create policy anon_all on public.companies     for all to anon using (true) with check (true);
+drop policy if exists anon_all on public.transactions;
+create policy anon_all on public.transactions  for all to anon using (true) with check (true);
+
+-- Données initiales : les 3 cartes de la section d'accueil -----------
+insert into public.home_services (position, kicker, title, text, image, href)
+select * from (
+  values
+    (0, 'Communication digitale', 'Une marque claire, sur tous les écrans',
+     'Streex conçoit l''image, les mots et les supports qui font reconnaître une entreprise avant même qu''elle se présente.',
+     'https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=1600&q=80',
+     '/services/communication'),
+    (1, 'Marketing', 'De l''attention à la demande qualifiée',
+     'Streex relie le message, les canaux et la mesure. Chaque euro média doit ramener une conversation utile.',
+     'https://images.unsplash.com/photo-1533750349088-cd871a92f312?auto=format&fit=crop&w=1600&q=80',
+     '/services/marketing'),
+    (2, 'Intelligence artificielle', 'Des systèmes qui travaillent avec vos équipes',
+     'Streex conçoit des agents et des flux utiles, branchés à vos outils, relus par des humains quand il le faut.',
+     'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1600&q=80',
+     '/services/intelligence-artificielle')
+) as v(position, kicker, title, text, image, href)
+where not exists (select 1 from public.home_services);

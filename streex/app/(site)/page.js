@@ -6,7 +6,8 @@ import JsonLd from "@/components/JsonLd";
 import SearchBar from "@/components/SearchBar";
 import WorkGrid from "@/components/WorkGrid";
 import VideoCarousel from "@/components/VideoCarousel";
-import { categories, clients, faqs, plans, popular, quotes, services, steps, tools, trends, works } from "@/lib/data";
+import { getHomeServices } from "@/lib/home-content";
+import { categories, clients, faqs, plans, popular, quotes, steps, tools, trends, works } from "@/lib/data";
 
 const chips = [
   "Identité de marque",
@@ -31,7 +32,9 @@ const faqSchema = {
   })),
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const services = await getHomeServices();
+
   return (
     <div>
       <JsonLd data={faqSchema} />
@@ -143,8 +146,8 @@ export default function HomePage() {
           <p className="mt-5 text-lg text-muted">Choisissez le point de départ. L’équipe reste la même quand le sujet change d’échelle.</p>
         </div>
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
-          {services.map((service) => (
-            <Link key={service.slug} href={`/services/${service.slug}`} className="group relative overflow-hidden rounded-[2.5rem] border border-line bg-chip transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-streex/10">
+          {services.map((service, index) => (
+            <Link key={service.id || index} href={service.href || "#"} className="group relative overflow-hidden rounded-[2.5rem] border border-line bg-chip transition-all hover:-translate-y-1 hover:shadow-2xl hover:shadow-streex/10">
               <div className="relative h-64">
                 <Image src={service.image} alt="" fill quality={90} sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-110" />
               </div>

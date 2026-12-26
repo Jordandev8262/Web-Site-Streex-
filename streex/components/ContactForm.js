@@ -13,14 +13,36 @@ const initial = {
 export default function ContactForm() {
   const [values, setValues] = useState(initial);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   function update(event) {
     setValues((current) => ({ ...current, [event.target.name]: event.target.value }));
   }
 
-  function onSubmit(event) {
+  async function onSubmit(event) {
     event.preventDefault();
-    setSent(true);
+    setSending(true);
+    setError("");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(values),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || data.ok === false) {
+        throw new Error(data.error || "Envoi impossible.");
+      }
+      setSent(true);
+    } catch (submitError) {
+      setError(
+        submitError.message ||
+          "Une erreur est survenue. Réessayez ou écrivez-nous directement."
+      );
+    } finally {
+      setSending(false);
+    }
   }
 
   if (sent) {
@@ -29,7 +51,8 @@ export default function ContactForm() {
         <p className="text-xs font-bold uppercase tracking-[0.16em] text-streex">Message reçu</p>
         <h2 className="mt-2 text-2xl font-semibold text-white">Merci {values.name.split(" ")[0] || ""}. On revient vers vous.</h2>
         <p className="mt-3 text-sm leading-6 text-white/60">
-          Ce formulaire de démonstration enregistre la demande dans la page, sans l’envoyer à un serveur. Branchez-le à votre boîte mail ou à un CRM pour le mettre en production.
+          Votre demande est bien arrivée dans notre boîte. On revient vers vous
+          rapidement, généralement sous 24 heures ouvrées.
         </p>
         <button
           type="button"
@@ -88,11 +111,18 @@ export default function ContactForm() {
         />
       </label>
 
+      {error ? (
+        <p className="rounded-xl border border-streex/30 bg-streex/10 px-4 py-3 text-sm text-white/90">
+          {error}
+        </p>
+      ) : null}
+
       <button 
         type="submit" 
-        className="group relative h-12 overflow-hidden rounded-xl bg-streex text-sm font-bold text-white transition-all hover:bg-streex-dark active:scale-[0.98]"
+        disabled={sending}
+        className="group relative h-12 overflow-hidden rounded-xl bg-streex text-sm font-bold text-white transition-all hover:bg-streex-dark active:scale-[0.98] disabled:opacity-60"
       >
-        <span className="relative z-10">Envoyer la demande</span>
+        <span className="relative z-10">{sending ? "Envoi…" : "Envoyer la demande"}</span>
         <div className="absolute inset-0 z-0 translate-x-[-100%] bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-500 group-hover:translate-x-[100%]"></div>
       </button>
     </form>

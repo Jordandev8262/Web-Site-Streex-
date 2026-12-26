@@ -1,8 +1,5 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
-import NewsletterSignup from "@/components/NewsletterSignup";
-import SiteFooter from "@/components/SiteFooter";
-import SiteHeader from "@/components/SiteHeader";
 import {
   siteDescription,
   siteEmail,
@@ -87,9 +84,9 @@ const structuredData = {
       address: {
         "@type": "PostalAddress",
         addressLocality: "Kinshasa",
-        addressCountry: "FR",
+        addressCountry: "CD",
       },
-      areaServed: "FR",
+      areaServed: "CD",
       sameAs: socialLinks,
     },
     {
@@ -116,10 +113,7 @@ export default function RootLayout({ children }) {
     <html lang="fr" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <JsonLd data={structuredData} />
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <NewsletterSignup />
-        <SiteFooter />
+        {children}
       </body>
     </html>
   );
