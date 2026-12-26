@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
+import PwaRegister from "@/components/PwaRegister";
 import {
   siteDescription,
   siteEmail,
@@ -27,6 +28,18 @@ export const metadata = {
   },
   description: siteDescription,
   applicationName: siteName,
+  appleWebApp: {
+    capable: true,
+    title: siteName,
+    statusBarStyle: "black-translucent",
+  },
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [{ url: "/icons/apple-180.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: siteKeywords,
   authors: [{ name: siteName, url: siteUrl }],
   creator: siteName,
@@ -68,6 +81,14 @@ export const metadata = {
       "max-video-preview": -1,
     },
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  colorScheme: "dark",
+  themeColor: "#000000",
 };
 
 const structuredData = {
@@ -113,6 +134,7 @@ export default function RootLayout({ children }) {
     <html lang="fr" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <JsonLd data={structuredData} />
+        <PwaRegister />
         {children}
       </body>
     </html>
