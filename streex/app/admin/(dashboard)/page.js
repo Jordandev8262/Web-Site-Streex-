@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   getCompanies,
@@ -6,12 +7,58 @@ import {
   getTransactions,
   getVisitorStats,
 } from "@/lib/admin-data";
-import { PageHeader, Panel, StatCard, Notice, formatMoney } from "@/components/admin/ui";
+import {
+  PageHeader,
+  Panel,
+  StatCard,
+  Notice,
+  ContentSkeleton,
+  formatMoney,
+} from "@/components/admin/ui";
 
-// Données lues à chaque requête : on autorise le blocage à la navigation.
-export const instant = false;
+// L'en-tête et les raccourcis sont statiques et s'affichent immédiatement ;
+// seules les tuiles dépendantes des données streament derrière <Suspense>.
+export default function AdminOverviewPage() {
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Tableau de bord"
+        title="Vue d'ensemble"
+        description="Le pouls du site : visites, demandes, abonnés, comptes et trésorerie."
+      />
 
-export default async function AdminOverviewPage() {
+      <Suspense fallback={<ContentSkeleton />}>
+        <OverviewTiles />
+      </Suspense>
+
+      <Panel
+        title="Raccourcis"
+        description="Accédez directement à chaque onglet du tableau de bord."
+      >
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[
+            { href: "/admin/visiteurs", label: "Visiteurs — jours, semaine, mois" },
+            { href: "/admin/messages", label: "Messages du formulaire" },
+            { href: "/admin/newsletter", label: "Abonnés newsletter" },
+            { href: "/admin/accueil", label: "Modifier la page d'accueil" },
+            { href: "/admin/entreprises", label: "Entreprises connectées" },
+            { href: "/admin/financement", label: "Financement (entrées / sorties)" },
+          ].map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-xl border border-line bg-background/40 px-4 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-streex/40 hover:text-white"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+      </Panel>
+    </div>
+  );
+}
+
+async function OverviewTiles() {
   const [visitors, messages, subscribers, companies, transactions] =
     await Promise.all([
       getVisitorStats(),
@@ -63,12 +110,6 @@ export default async function AdminOverviewPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        eyebrow="Tableau de bord"
-        title="Vue d'ensemble"
-        description="Le pouls du site : visites, demandes, abonnés, comptes et trésorerie."
-      />
-
       {!configured ? (
         <Notice tone="warn">
           Supabase n&apos;est pas encore configuré. Les onglets fonctionnent, mais
@@ -84,30 +125,6 @@ export default async function AdminOverviewPage() {
           </Link>
         ))}
       </div>
-
-      <Panel
-        title="Raccourcis"
-        description="Accédez directement à chaque onglet du tableau de bord."
-      >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { href: "/admin/visiteurs", label: "Visiteurs — jours, semaine, mois" },
-            { href: "/admin/messages", label: "Messages du formulaire" },
-            { href: "/admin/newsletter", label: "Abonnés newsletter" },
-            { href: "/admin/accueil", label: "Modifier la page d'accueil" },
-            { href: "/admin/entreprises", label: "Entreprises connectées" },
-            { href: "/admin/financement", label: "Financement (entrées / sorties)" },
-          ].map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="rounded-xl border border-line bg-background/40 px-4 py-3 text-sm font-semibold text-white/80 transition-colors hover:border-streex/40 hover:text-white"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </Panel>
     </div>
   );
 }

@@ -1,13 +1,16 @@
+import { Suspense } from "react";
 import { getMessages } from "@/lib/admin-data";
-import { Empty, Notice, PageHeader, Panel, formatDate } from "@/components/admin/ui";
+import {
+  Empty,
+  Notice,
+  PageHeader,
+  Panel,
+  ContentSkeleton,
+  formatDate,
+} from "@/components/admin/ui";
 
-// Données lues à chaque requête : on autorise le blocage à la navigation.
-export const instant = false;
-
-export default async function MessagesPage() {
-  const result = await getMessages();
-  const items = result.data || [];
-
+// L'en-tête s'affiche immédiatement ; la liste streame derrière <Suspense>.
+export default function MessagesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
@@ -16,6 +19,19 @@ export default async function MessagesPage() {
         description="Demandes envoyées depuis le formulaire de contact du site."
       />
 
+      <Suspense fallback={<ContentSkeleton />}>
+        <MessagesList />
+      </Suspense>
+    </div>
+  );
+}
+
+async function MessagesList() {
+  const result = await getMessages();
+  const items = result.data || [];
+
+  return (
+    <>
       {!result.configured ? (
         <Notice tone="warn">
           Supabase n&apos;est pas encore configuré. Les messages envoyés depuis le
@@ -72,6 +88,6 @@ export default async function MessagesPage() {
           </ul>
         )}
       </Panel>
-    </div>
+    </>
   );
 }

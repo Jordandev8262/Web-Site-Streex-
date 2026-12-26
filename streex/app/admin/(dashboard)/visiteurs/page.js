@@ -1,42 +1,17 @@
+import { Suspense } from "react";
 import { getVisitorStats } from "@/lib/admin-data";
-import { Empty, Notice, PageHeader, Panel, StatCard } from "@/components/admin/ui";
+import {
+  Empty,
+  Notice,
+  PageHeader,
+  Panel,
+  StatCard,
+  ContentSkeleton,
+} from "@/components/admin/ui";
 import VisitorChart from "@/components/admin/VisitorChart";
 
-// Données lues à chaque requête : on autorise le blocage à la navigation.
-export const instant = false;
-
-export default async function VisitorsPage() {
-  const result = await getVisitorStats();
-
-  if (!result.configured) {
-    return (
-      <div className="space-y-6">
-        <PageHeader
-          eyebrow="Audience"
-          title="Visiteurs"
-          description="Fréquentation du site par jour, par semaine et par mois."
-        />
-        <Notice tone="warn">
-          Supabase n&apos;est pas encore configuré. Les statistiques
-          s&apos;afficheront dès que la base sera connectée et que des visites
-          auront été enregistrées.
-        </Notice>
-      </div>
-    );
-  }
-
-  if (result.error) {
-    return (
-      <div className="space-y-6">
-        <PageHeader eyebrow="Audience" title="Visiteurs" />
-        <Notice tone="error">Erreur de lecture : {result.error}</Notice>
-      </div>
-    );
-  }
-
-  const { day, week, month, daily, weekly, monthly, topPages, devices, total } =
-    result.data;
-
+// L'en-tête s'affiche immédiatement ; les statistiques streament derrière <Suspense>.
+export default function VisitorsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
@@ -45,6 +20,35 @@ export default async function VisitorsPage() {
         description="Fréquentation du site par jour, par semaine et par mois."
       />
 
+      <Suspense fallback={<ContentSkeleton />}>
+        <VisitorsContent />
+      </Suspense>
+    </div>
+  );
+}
+
+async function VisitorsContent() {
+  const result = await getVisitorStats();
+
+  if (!result.configured) {
+    return (
+      <Notice tone="warn">
+        Supabase n&apos;est pas encore configuré. Les statistiques
+        s&apos;afficheront dès que la base sera connectée et que des visites
+        auront été enregistrées.
+      </Notice>
+    );
+  }
+
+  if (result.error) {
+    return <Notice tone="error">Erreur de lecture : {result.error}</Notice>;
+  }
+
+  const { day, week, month, daily, weekly, monthly, topPages, devices, total } =
+    result.data;
+
+  return (
+    <>
       <div className="grid gap-4 sm:grid-cols-3">
         <StatCard label="Aujourd'hui" value={day.visitors} hint={`${day.views} pages vues`} />
         <StatCard label="7 derniers jours" value={week.visitors} hint={`${week.views} pages vues`} />
@@ -90,7 +94,7 @@ export default async function VisitorsPage() {
           )}
         </Panel>
       </div>
-    </div>
+    </>
   );
 }
 

@@ -1,18 +1,10 @@
+import { Suspense } from "react";
 import { getCompanies } from "@/lib/admin-data";
-import { Notice, PageHeader, StatCard } from "@/components/admin/ui";
+import { Notice, PageHeader, StatCard, ContentSkeleton } from "@/components/admin/ui";
 import CompanyManager from "./CompanyManager";
 
-// Données lues à chaque requête : on autorise le blocage à la navigation.
-export const instant = false;
-
-export default async function CompaniesPage() {
-  const result = await getCompanies();
-  const items = (result.data || []).map(({ password_hash, ...company }) => ({
-    ...company,
-    activated: Boolean(password_hash),
-  }));
-  const active = items.filter((item) => (item.status || "actif") === "actif").length;
-
+// L'en-tête s'affiche immédiatement ; les entreprises streament derrière <Suspense>.
+export default function CompaniesPage() {
   return (
     <div className="space-y-6">
       <PageHeader
@@ -21,6 +13,23 @@ export default async function CompaniesPage() {
         description="Comptes d'entreprises reliés à leur espace Streex."
       />
 
+      <Suspense fallback={<ContentSkeleton />}>
+        <CompaniesContent />
+      </Suspense>
+    </div>
+  );
+}
+
+async function CompaniesContent() {
+  const result = await getCompanies();
+  const items = (result.data || []).map(({ password_hash, ...company }) => ({
+    ...company,
+    activated: Boolean(password_hash),
+  }));
+  const active = items.filter((item) => (item.status || "actif") === "actif").length;
+
+  return (
+    <>
       {!result.configured ? (
         <Notice tone="warn">
           Supabase n&apos;est pas encore configuré. Les entreprises connectées
@@ -36,6 +45,6 @@ export default async function CompaniesPage() {
       </div>
 
       <CompanyManager companies={items} configured={result.configured} />
-    </div>
+    </>
   );
 }

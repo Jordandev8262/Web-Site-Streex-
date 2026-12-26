@@ -66,6 +66,21 @@ export function Empty({ children }) {
   );
 }
 
+// Squelette affiché pendant le chargement des données d'une page (via <Suspense>).
+// L'en-tête de page restant statique, il n'est pas inclus ici.
+export function ContentSkeleton() {
+  return (
+    <div className="animate-pulse space-y-6">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {[0, 1, 2].map((key) => (
+          <div key={key} className="h-28 rounded-2xl border border-line bg-chip/40" />
+        ))}
+      </div>
+      <div className="h-64 rounded-2xl border border-line bg-chip/30" />
+    </div>
+  );
+}
+
 export function formatDate(value) {
   if (!value) return "—";
   const date = new Date(value);

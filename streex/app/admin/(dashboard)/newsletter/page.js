@@ -1,14 +1,17 @@
+import { Suspense } from "react";
 import { getSubscribers } from "@/lib/admin-data";
-import { Empty, Notice, PageHeader, Panel, StatCard, formatDate } from "@/components/admin/ui";
+import {
+  Empty,
+  Notice,
+  PageHeader,
+  Panel,
+  StatCard,
+  ContentSkeleton,
+  formatDate,
+} from "@/components/admin/ui";
 
-// Données lues à chaque requête : on autorise le blocage à la navigation.
-export const instant = false;
-
-export default async function NewsletterPage() {
-  const result = await getSubscribers();
-  const items = result.data || [];
-  const active = items.filter((item) => (item.status || "actif") === "actif").length;
-
+// L'en-tête s'affiche immédiatement ; les abonnés streament derrière <Suspense>.
+export default function NewsletterPage() {
   return (
     <div className="space-y-6">
       <PageHeader
@@ -17,6 +20,20 @@ export default async function NewsletterPage() {
         description="Personnes inscrites pour recevoir la lettre Streex."
       />
 
+      <Suspense fallback={<ContentSkeleton />}>
+        <SubscribersList />
+      </Suspense>
+    </div>
+  );
+}
+
+async function SubscribersList() {
+  const result = await getSubscribers();
+  const items = result.data || [];
+  const active = items.filter((item) => (item.status || "actif") === "actif").length;
+
+  return (
+    <>
       {!result.configured ? (
         <Notice tone="warn">
           Supabase n&apos;est pas encore configuré. Les inscriptions s&apos;afficheront
@@ -61,6 +78,6 @@ export default async function NewsletterPage() {
           </div>
         )}
       </Panel>
-    </div>
+    </>
   );
 }

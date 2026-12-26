@@ -1,11 +1,26 @@
+import { Suspense } from "react";
 import { getTransactions } from "@/lib/admin-data";
-import { Notice, PageHeader, StatCard, formatMoney } from "@/components/admin/ui";
+import { Notice, PageHeader, StatCard, ContentSkeleton, formatMoney } from "@/components/admin/ui";
 import FinanceManager from "./FinanceManager";
 
-// Données lues à chaque requête : on autorise le blocage à la navigation.
-export const instant = false;
+// L'en-tête s'affiche immédiatement ; les opérations streament derrière <Suspense>.
+export default function FinancePage() {
+  return (
+    <div className="space-y-6">
+      <PageHeader
+        eyebrow="Trésorerie"
+        title="Financement"
+        description="Entrées et sorties d'argent de l'activité."
+      />
 
-export default async function FinancePage() {
+      <Suspense fallback={<ContentSkeleton />}>
+        <FinanceContent />
+      </Suspense>
+    </div>
+  );
+}
+
+async function FinanceContent() {
   const result = await getTransactions();
   const items = result.data || [];
   const today = new Date().toLocaleDateString("en-CA"); // AAAA-MM-JJ
@@ -19,13 +34,7 @@ export default async function FinancePage() {
   const balance = income - expense;
 
   return (
-    <div className="space-y-6">
-      <PageHeader
-        eyebrow="Trésorerie"
-        title="Financement"
-        description="Entrées et sorties d'argent de l'activité."
-      />
-
+    <>
       {result.error ? <Notice tone="error">Erreur de lecture : {result.error}</Notice> : null}
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -43,6 +52,6 @@ export default async function FinancePage() {
         configured={result.configured}
         today={today}
       />
-    </div>
+    </>
   );
 }
