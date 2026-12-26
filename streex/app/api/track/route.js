@@ -1,15 +1,39 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdmin } from "@/lib/supabase";
+import { checkRateLimits } from "@/lib/rate-limit";
+import { getClientIp, isSameOrigin, readJsonBody } from "@/lib/security";
+
+// Le tracking est déclenché à chaque page vue : la limite est volontairement
+// large (par IP) pour ne pas pénaliser les réseaux partagés, tout en coupant
+// l'abus massif.
+const LIMIT = 240;
+const WINDOW_SECONDS = 60;
 
 // Reçoit les visites envoyées par le composant VisitorTracker.
 export async function POST(request) {
+  if (!isSameOrigin(request.headers)) {
+    return NextResponse.json({ ok: false }, { status: 403 });
+  }
+
+  const ip = getClientIp(request.headers);
+  const limit = await checkRateLimits([
+    { key: `track:ip:${ip}`, limit: LIMIT, windowSeconds: WINDOW_SECONDS },
+  ]);
+  if (!limit.allowed) {
+    return NextResponse.json({ ok: false }, { status: 429 });
+  }
+
   try {
     const supabase = getSupabaseAdmin();
     if (!supabase) {
       return NextResponse.json({ ok: true, skipped: "not-configured" });
     }
 
-    const body = await request.json();
+    const { data: body, error: bodyError } = await readJsonBody(request, 4 * 1024);
+    if (bodyError) {
+      return NextResponse.json({ ok: true, skipped: "invalid" });
+    }
+
     const path = typeof body?.path === "string" ? body.path : "/";
     if (!path.startsWith("/") || path.startsWith("/admin")) {
       return NextResponse.json({ ok: true, skipped: "ignored" });

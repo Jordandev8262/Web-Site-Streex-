@@ -139,10 +139,59 @@ select * from (
 ) as v(position, kicker, title, text, image, href)
 where not exists (select 1 from public.home_services);
 
+-- Limitation de débit (anti-force brute / anti-abus) -----------------
+-- Compteurs partagés utilisés par lib/rate-limit.js via l'API RPC.
+-- Adapté au serverless (Vercel) : la limite est globale, pas par instance.
+create table if not exists public.rate_limits (
+  key        text primary key,
+  count      integer not null default 0,
+  expires_at timestamptz not null
+);
+
+create index if not exists rate_limits_expires_idx on public.rate_limits (expires_at);
+
+-- Aucun accès direct : seule la fonction ci-dessous (SECURITY DEFINER) lit/écrit.
+alter table public.rate_limits enable row level security;
+
+-- Incrément atomique : renvoie si la requête est autorisée dans la fenêtre.
+create or replace function public.rate_limit_hit(
+  p_key text,
+  p_limit integer,
+  p_window_seconds integer
+)
+returns table (allowed boolean, remaining integer, retry_after integer)
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_count integer;
+  v_expires timestamptz;
+begin
+  insert into public.rate_limits as rl (key, count, expires_at)
+  values (p_key, 1, now() + make_interval(secs => p_window_seconds))
+  on conflict (key) do update
+    set count = case when rl.expires_at <= now() then 1 else rl.count + 1 end,
+        expires_at = case when rl.expires_at <= now()
+                          then now() + make_interval(secs => p_window_seconds)
+                          else rl.expires_at end
+  returning rl.count, rl.expires_at into v_count, v_expires;
+
+  allowed := v_count <= p_limit;
+  remaining := greatest(p_limit - v_count, 0);
+  retry_after := greatest(ceil(extract(epoch from (v_expires - now())))::integer, 1);
+  return next;
+end;
+$$;
+
+-- La fonction doit être exécutable par la clé utilisée côté serveur (anon si
+-- service_role n'est pas fourni).
+grant execute on function public.rate_limit_hit(text, integer, integer) to anon, authenticated;
+
 -- Recharge du cache de schéma PostgREST -----------------------------
--- Après l'ajout des colonnes password_hash / activated_at, l'API PostgREST
--- conserve un cache de schéma : sans ce rechargement, une requête sur
--- public.companies échoue avec « Could not find the 'password_hash' column
--- ... in the schema cache ». Idempotent : réexécuter ce script est sans risque.
+-- Après l'ajout de colonnes / tables, l'API PostgREST conserve un cache de
+-- schéma : sans ce rechargement, une requête échoue avec « Could not find the
+-- 'password_hash' column ... in the schema cache ». Idempotent : réexécuter
+-- ce script est sans risque.
 notify pgrst, 'reload schema';
 

@@ -1,12 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function NewsletterSignup() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  // Champ piège (honeypot) et horodatage : filtrent les robots.
+  // Initialisé côté client (useEffect) pour rester compatible avec le prérendu.
+  const [nickname, setNickname] = useState("");
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   async function onSubmit(event) {
     event.preventDefault();
@@ -16,12 +23,13 @@ export default function NewsletterSignup() {
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ email, nickname, startedAt: startedAt.current }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.ok === false) {
         throw new Error(data.error || "Inscription impossible.");
       }
+      startedAt.current = Date.now();
       setSent(true);
     } catch (submitError) {
       setError(submitError.message || "Une erreur est survenue. Réessayez.");
@@ -49,7 +57,21 @@ export default function NewsletterSignup() {
           </p>
         ) : (
           <div className="w-full max-w-md">
-            <form onSubmit={onSubmit} className="flex w-full flex-col gap-3 sm:flex-row">
+            <form onSubmit={onSubmit} className="relative flex w-full flex-col gap-3 sm:flex-row">
+              {/* Champ piège invisible pour les humains ; les robots le remplissent. */}
+              <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+                <label>
+                  Ne pas remplir
+                  <input
+                    type="text"
+                    name="nickname"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={nickname}
+                    onChange={(event) => setNickname(event.target.value)}
+                  />
+                </label>
+              </div>
               <input
                 type="email"
                 required

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const initial = {
   name: "",
@@ -15,6 +15,14 @@ export default function ContactForm() {
   const [sent, setSent] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
+  // Champ piège (honeypot) : vide pour un humain, rempli par les robots.
+  const [nickname, setNickname] = useState("");
+  // Horodatage : une soumission anormalement rapide est considérée comme un bot.
+  // Initialisé côté client (useEffect) pour rester compatible avec le prérendu.
+  const startedAt = useRef(0);
+  useEffect(() => {
+    startedAt.current = Date.now();
+  }, []);
 
   function update(event) {
     setValues((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -28,12 +36,17 @@ export default function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          ...values,
+          nickname,
+          startedAt: startedAt.current,
+        }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.ok === false) {
         throw new Error(data.error || "Envoi impossible.");
       }
+      startedAt.current = Date.now();
       setSent(true);
     } catch (submitError) {
       setError(
@@ -59,6 +72,8 @@ export default function ContactForm() {
           onClick={() => {
             setSent(false);
             setValues(initial);
+            setNickname("");
+            startedAt.current = Date.now();
           }}
           className="mt-6 h-10 rounded-full bg-white px-4 text-sm font-bold text-background"
         >
@@ -70,6 +85,20 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={onSubmit} className="relative z-10 grid gap-4 rounded-[2rem] border border-line bg-chip/30 p-6 backdrop-blur-xl shadow-2xl sm:p-8">
+      {/* Champ piège invisible pour les humains ; les robots le remplissent. */}
+      <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label>
+          Ne pas remplir
+          <input
+            type="text"
+            name="nickname"
+            tabIndex={-1}
+            autoComplete="off"
+            value={nickname}
+            onChange={(event) => setNickname(event.target.value)}
+          />
+        </label>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Nom complet" name="name" value={values.name} onChange={update} required placeholder="Jean Dupont" />
         <Field label="Adresse e-mail" name="email" type="email" value={values.email} onChange={update} required placeholder="jean@entreprise.com" />
