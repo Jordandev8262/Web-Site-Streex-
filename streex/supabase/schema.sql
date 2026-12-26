@@ -60,8 +60,18 @@ create table if not exists public.companies (
   industry text,
   plan text,
   status text not null default 'actif',
+  password_hash text,
+  activated_at timestamptz,
   created_at timestamptz not null default now()
 );
+
+-- Migration des bases existantes : ajoute les colonnes de connexion client.
+alter table public.companies add column if not exists password_hash text;
+alter table public.companies add column if not exists activated_at timestamptz;
+
+-- Un e-mail unique par compte (les lignes sans e-mail restent autorisées).
+create unique index if not exists companies_email_unique_idx
+  on public.companies (lower(email)) where email is not null;
 
 -- 6. Financement (entrées / sorties) --------------------------------
 create table if not exists public.transactions (
@@ -128,3 +138,11 @@ select * from (
      '/services/intelligence-artificielle')
 ) as v(position, kicker, title, text, image, href)
 where not exists (select 1 from public.home_services);
+
+-- Recharge du cache de schéma PostgREST -----------------------------
+-- Après l'ajout des colonnes password_hash / activated_at, l'API PostgREST
+-- conserve un cache de schéma : sans ce rechargement, une requête sur
+-- public.companies échoue avec « Could not find the 'password_hash' column
+-- ... in the schema cache ». Idempotent : réexécuter ce script est sans risque.
+notify pgrst, 'reload schema';
+

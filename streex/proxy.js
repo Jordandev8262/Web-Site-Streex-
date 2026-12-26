@@ -1,9 +1,24 @@
 import { NextResponse } from "next/server";
-import { ADMIN_COOKIE, verifySessionToken } from "./lib/auth";
+import {
+  ADMIN_COOKIE,
+  COMPANY_COOKIE,
+  verifyCompanyToken,
+  verifySessionToken,
+} from "./lib/auth";
 
-// Protège /admin : redirige vers /admin/login si la session est absente ou invalide.
+// Protège les zones privées : /admin (administrateur) et /espace-client (entreprise).
 export function proxy(request) {
   const { pathname } = request.nextUrl;
+
+  // Espace client entreprise : exige une session entreprise valide.
+  if (pathname === "/espace-client" || pathname.startsWith("/espace-client/")) {
+    const companyToken = request.cookies.get(COMPANY_COOKIE)?.value;
+    if (!verifyCompanyToken(companyToken)) {
+      return NextResponse.redirect(new URL("/connexion", request.url));
+    }
+    return NextResponse.next();
+  }
+
   const token = request.cookies.get(ADMIN_COOKIE)?.value;
   const authenticated = verifySessionToken(token);
 
@@ -24,5 +39,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*"],
+  matcher: ["/admin/:path*", "/espace-client/:path*"],
 };

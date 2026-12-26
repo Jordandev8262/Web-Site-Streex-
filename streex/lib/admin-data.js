@@ -161,6 +161,17 @@ export async function getCompanies() {
   );
 }
 
+/** Récupère une entreprise par identifiant, pour l'espace client. */
+export async function getCompanyById(id) {
+  const value = Number(id);
+  if (!Number.isInteger(value) || value <= 0) {
+    return { configured: true, data: null, error: null };
+  }
+  return query((supabase) =>
+    supabase.from("companies").select("*").eq("id", value).limit(1).maybeSingle()
+  );
+}
+
 export async function getTransactions() {
   await io();
   return query((supabase) =>

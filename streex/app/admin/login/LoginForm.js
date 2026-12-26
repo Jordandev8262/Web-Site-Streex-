@@ -1,9 +1,10 @@
 "use client";
 
+import Image from "next/image";
 import { useActionState, useState } from "react";
 import { loginAction } from "./actions";
 
-export default function LoginForm({ defaultEmail = "" }) {
+export default function LoginForm() {
   const [state, formAction, pending] = useActionState(loginAction, null);
   const [showPassword, setShowPassword] = useState(false);
 
@@ -11,10 +12,15 @@ export default function LoginForm({ defaultEmail = "" }) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-streex">
-            Streex
-          </p>
-          <h1 className="mt-3 text-2xl font-bold text-white">Tableau de bord</h1>
+          <Image
+            src="/images/Logo.png"
+            alt="Streex"
+            width={200}
+            height={56}
+            priority
+            className="mx-auto h-12 w-auto"
+          />
+          <h1 className="mt-4 text-2xl font-bold text-white">Tableau de bord</h1>
           <p className="mt-2 text-sm text-muted">
             Accès réservé. Connectez-vous avec votre adresse e-mail et le mot de
             passe administrateur.
@@ -33,8 +39,7 @@ export default function LoginForm({ defaultEmail = "" }) {
               required
               autoFocus
               autoComplete="username"
-              defaultValue={defaultEmail}
-              placeholder="contactstreex@gmail.com"
+              placeholder="vous@exemple.com"
               className="mt-1.5 h-11 w-full rounded-xl border border-line bg-background/60 px-4 text-sm font-medium text-white outline-none transition-all focus:border-streex focus:ring-1 focus:ring-streex/20 placeholder:text-muted/50"
             />
           </label>
